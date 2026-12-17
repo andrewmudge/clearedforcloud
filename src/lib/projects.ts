@@ -13,6 +13,11 @@ export function getFeaturedProjects(): Project[] {
   return getPublishedProjects().filter((p) => p.featured);
 }
 
+/** The single project shown first as a large card, if any. */
+export function getSpotlightProject(): Project | undefined {
+  return getPublishedProjects().find((p) => p.spotlight);
+}
+
 export function getProjectBySlug(slug: string): Project | undefined {
   return getPublishedProjects().find((p) => p.slug === slug);
 }

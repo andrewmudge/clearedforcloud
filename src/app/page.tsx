@@ -13,10 +13,15 @@ import {
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { approach, experience, hero, proofPoints } from "@/content/profile";
 import { site } from "@/content/site";
-import { getFeaturedProjects, getPublishedProjects } from "@/lib/projects";
+import {
+  getFeaturedProjects,
+  getPublishedProjects,
+  getSpotlightProject,
+} from "@/lib/projects";
 
 export default function HomePage() {
-  const featured = getFeaturedProjects();
+  const spotlight = getSpotlightProject();
+  const featured = getFeaturedProjects().filter((p) => !p.spotlight);
   const total = getPublishedProjects().length;
 
   return (
@@ -109,7 +114,12 @@ export default function HomePage() {
             All {total} projects
           </Link>
         </div>
-        <ul className="mt-12 grid gap-6 lg:grid-cols-3">
+        {spotlight ? (
+          <div className="mt-12">
+            <ProjectCard project={spotlight} variant="spotlight" />
+          </div>
+        ) : null}
+        <ul className="mt-6 grid gap-6 md:grid-cols-2">
           {featured.map((project) => (
             <li key={project.slug}>
               <ProjectCard project={project} />

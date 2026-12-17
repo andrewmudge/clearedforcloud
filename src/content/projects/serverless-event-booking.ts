@@ -9,6 +9,12 @@ export const serverlessEventBooking = {
   statusNote: "Demo application for a sample workshop, built June 2025",
   visibility: "public",
   featured: false,
+  thumbnail: {
+    src: "/projects/serverless-event-booking/thumb.webp",
+    alt: "AWS Weekend Workshop landing page.",
+    width: 800,
+    height: 500,
+  },
   order: 9,
   period: { start: "2025-06", end: "2025-06" },
   role: "Sole developer",

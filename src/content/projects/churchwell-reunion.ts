@@ -9,6 +9,12 @@ export const churchwellReunion = {
   statusNote: "In use by the family since 2025",
   visibility: "public",
   featured: false,
+  thumbnail: {
+    src: "/projects/churchwell-reunion/thumb.webp",
+    alt: "Churchwell Family Reunion home page.",
+    width: 800,
+    height: 500,
+  },
   order: 7,
   period: { start: "2025-07" },
   role: "Sole architect and developer",

@@ -9,6 +9,12 @@ export const agSaas = {
   statusNote: "Personal SaaS prototype; no longer operating",
   visibility: "public",
   featured: false,
+  thumbnail: {
+    src: "/projects/ag-saas/thumb.webp",
+    alt: "AgLedger landing page.",
+    width: 800,
+    height: 500,
+  },
   order: 6,
   period: { start: "2026-01", end: "2026-02" },
   role: "Founder · sole designer and developer",

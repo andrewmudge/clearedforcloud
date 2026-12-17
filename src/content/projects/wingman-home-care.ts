@@ -10,6 +10,12 @@ export const wingmanHomeCare = {
     "Website and family portal deployed 2025–2026; taken offline after I no longer owned the agency",
   visibility: "public",
   featured: false,
+  thumbnail: {
+    src: "/projects/wingman-home-care/thumb.webp",
+    alt: "Wingman Home Care home page.",
+    width: 800,
+    height: 500,
+  },
   order: 5,
   period: { start: "2025-11", end: "2026-07" },
   role: "Founder · sole architect and developer",

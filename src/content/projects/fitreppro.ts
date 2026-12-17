@@ -10,6 +10,12 @@ export const fitreppro = {
     "Zero-knowledge redesign built on a development branch, January 2026",
   visibility: "public",
   featured: true,
+  thumbnail: {
+    src: "/projects/fitreppro/thumb.webp",
+    alt: "FitRepPro landing page.",
+    width: 800,
+    height: 500,
+  },
   order: 3,
   period: { start: "2025-10", end: "2026-02" },
   role: "Founder · sole architect and developer",

@@ -10,6 +10,12 @@ export const ec2TerraformLabs = {
     "Self-directed lab series; each environment was torn down after testing",
   visibility: "public",
   featured: false,
+  thumbnail: {
+    src: "/projects/ec2-terraform-labs/thumb.webp",
+    alt: "The Lab 3 Flask app served over HTTPS.",
+    width: 800,
+    height: 500,
+  },
   order: 8,
   period: { start: "2025-08", end: "2025-08" },
   role: "Sole author · design, build, and step-by-step write-ups",

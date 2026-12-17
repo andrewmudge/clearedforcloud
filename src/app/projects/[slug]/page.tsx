@@ -55,6 +55,11 @@ interface SectionDef {
 
 function buildSections(p: Project): SectionDef[] {
   const sections: (SectionDef | false | undefined)[] = [
+    !!p.media?.screenshots?.length && {
+      id: "screenshots",
+      title: "Screenshots",
+      render: () => <MediaGallery screenshots={p.media!.screenshots!} />,
+    },
     {
       id: "problem",
       title: "The problem",
@@ -153,11 +158,6 @@ function buildSections(p: Project): SectionDef[] {
       id: "outcomes",
       title: "Business value",
       render: () => <Outcomes outcomes={p.outcomes!} />,
-    },
-    !!p.media?.screenshots?.length && {
-      id: "screenshots",
-      title: "Screenshots",
-      render: () => <MediaGallery screenshots={p.media!.screenshots!} />,
     },
     !!p.media?.videos?.length && {
       id: "demo",

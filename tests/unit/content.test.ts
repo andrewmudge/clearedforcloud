@@ -26,6 +26,22 @@ describe("project data model", () => {
     expect(getFeaturedProjects()).toHaveLength(3);
   });
 
+  it("has at most one spotlight project, and it is featured", () => {
+    const spot = published.filter((p) => p.spotlight);
+    expect(spot.length).toBeLessThanOrEqual(1);
+    for (const p of spot) expect(p.featured).toBe(true);
+  });
+
+  it.each(published.map((p) => [p.slug, p] as const))(
+    "%s has a card thumbnail that exists",
+    (_slug, p) => {
+      expect(p.thumbnail, "thumbnail").toBeDefined();
+      expect(existsSync(join(process.cwd(), "public", p.thumbnail!.src))).toBe(
+        true,
+      );
+    },
+  );
+
   it.each(published.map((p) => [p.slug, p] as const))(
     "%s has the required case-study fields",
     (_slug, p) => {

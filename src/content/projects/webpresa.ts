@@ -10,7 +10,14 @@ export const webpresa = {
     "Ran in production on separate development and production AWS accounts from August 2026; shut down because it wasn't bringing in enough business",
   visibility: "public",
   featured: true,
-  order: 2,
+  spotlight: true,
+  thumbnail: {
+    src: "/projects/webpresa/thumb.webp",
+    alt: "Webpresa home page.",
+    width: 800,
+    height: 500,
+  },
+  order: 1,
   period: { start: "2026-07", end: "2026-09" },
   role: "Founder · sole architect and developer",
 

@@ -119,6 +119,10 @@ export interface Project {
   /** `draft` projects are excluded from every page, the sitemap, and the build. */
   visibility: "public" | "draft";
   featured?: boolean;
+  /** Shown first, as a large card, on the home and work pages. At most one project, and it must be featured. */
+  spotlight?: boolean;
+  /** Card thumbnail: a 16:10 capture of the app's landing page. */
+  thumbnail?: Screenshot;
   /** Ascending sort order within lists. */
   order: number;
   /** ISO year-month, e.g. "2026-10". Omit `end` for ongoing work. */

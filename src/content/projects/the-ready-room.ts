@@ -10,6 +10,12 @@ export const theReadyRoom = {
     "Site live at readyroom.news; the overnight news desk runs on demand while its schedule is finalized",
   visibility: "public",
   featured: false,
+  thumbnail: {
+    src: "/projects/the-ready-room/thumb.webp",
+    alt: "The Ready Room home page.",
+    width: 800,
+    height: 500,
+  },
   order: 4,
   period: { start: "2026-12" },
   role: "Founder · sole architect and developer",

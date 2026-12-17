@@ -5,6 +5,7 @@ import {
   STATUS_DESCRIPTION,
   STATUS_LABEL,
   getProjectsByStatus,
+  getSpotlightProject,
 } from "@/lib/projects";
 
 export const metadata: Metadata = {
@@ -15,7 +16,14 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  const groups = getProjectsByStatus();
+  const spotlight = getSpotlightProject();
+  // The spotlight project gets its own card at the top, so it is not repeated in its status group.
+  const groups = getProjectsByStatus()
+    .map((g) => ({
+      ...g,
+      projects: g.projects.filter((p) => p.slug !== spotlight?.slug),
+    }))
+    .filter((g) => g.projects.length > 0);
   return (
     <Container className="pt-16 sm:pt-24">
       <header className="max-w-3xl">
@@ -31,6 +39,15 @@ export default function ProjectsPage() {
           running in production and what is not.
         </p>
       </header>
+
+      {spotlight ? (
+        <section aria-labelledby="featured" className="mt-16">
+          <h2 id="featured" className="sr-only">
+            Featured project
+          </h2>
+          <ProjectCard project={spotlight} variant="spotlight" />
+        </section>
+      ) : null}
 
       {groups.map((group) => (
         <section

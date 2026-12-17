@@ -9,7 +9,13 @@ export const palafoxCleaning = {
   statusNote: "Open to the public since November 2026",
   visibility: "public",
   featured: true,
-  order: 1,
+  thumbnail: {
+    src: "/projects/palafox-cleaning/thumb.webp",
+    alt: "Palafox Cleaning Company home page.",
+    width: 800,
+    height: 500,
+  },
+  order: 2,
   period: { start: "2026-10" },
   role: "Founder · sole architect and developer",
 
