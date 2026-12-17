@@ -5,8 +5,7 @@
 
 export const hero = {
   eyebrow: "Cloud solutions · Security-minded architecture",
-  headline:
-    "I build secure cloud systems, and I can explain every decision behind them.",
+  headline: "From flying in clouds to building in the cloud.",
   intro:
     "I spent 12 years as a U.S. Marine Corps officer and F-35B pilot, and today I work as a senior analyst in the defense industry. I also design and ship serverless platforms on AWS — from a live booking and payments system for a small business to a privacy-first tool built to keep controlled Marine Corps personnel records off any server — and I write down why each design choice was made.",
   credentials: [
