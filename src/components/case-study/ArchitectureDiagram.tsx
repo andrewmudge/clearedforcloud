@@ -167,10 +167,15 @@ export function ArchitectureDiagram({
     : 0;
 
   const laneH = HEADER_H + contentH + LANE_PAD_BOTTOM + corridorH;
+  // Loops bulge past the right edge of their lane; give the last lane room for them.
+  const lastLaneHasLoop = attachments.some(
+    (a) => a.kind === "loop" && a.from.lane === diagram.lanes.length - 1,
+  );
   const width =
     PAD * 2 +
     diagram.lanes.length * LANE_W +
-    (diagram.lanes.length - 1) * LANE_GAP;
+    (diagram.lanes.length - 1) * LANE_GAP +
+    (lastLaneHasLoop ? 24 : 0);
   const height = PAD * 2 + laneH;
 
   // Spread ports: edges sharing a node side get evenly spaced attachment points.
