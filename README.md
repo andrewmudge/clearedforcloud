@@ -90,7 +90,7 @@ Set `resumeHref` in `src/content/site.ts` (for example, `"/resume.pdf"`) and put
 
 This repository is not connected to Vercel yet. The steps:
 
-1. In Vercel, **Add New → Project** and import the GitHub repository. `vercel.json` already sets the build command (`npm run build`) and output directory (`out`).
+1. In Vercel, **Add New → Project** and import the GitHub repository. Vercel detects Next.js and handles the static export itself; do not set an Output Directory override (it breaks the Next.js builder).
 2. Under **Settings → Environment Variables**, set `NEXT_PUBLIC_SITE_URL` to the final origin, for example `https://example.com`. This drives the canonical URLs, Open Graph tags, sitemap and robots file. If it is not set, the build falls back to Vercel's production URL, and locally to `http://localhost:3000`.
 3. Under **Settings → Domains**, add the custom domain and create the DNS records Vercel lists at the registrar.
 4. After the first deploy, check the response headers (`curl -sI https://<domain>/`) and run Lighthouse against the live URL.
