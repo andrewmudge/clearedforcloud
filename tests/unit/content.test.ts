@@ -98,6 +98,13 @@ describe("project data model", () => {
         ).toBe(true);
         expect(shot.alt.trim().length).toBeGreaterThan(0);
       }
+      for (const v of p.media?.videos ?? []) {
+        if (!("src" in v)) continue;
+        for (const file of [v.src, v.poster])
+          expect(existsSync(join(process.cwd(), "public", file)), file).toBe(
+            true,
+          );
+      }
     },
   );
 });

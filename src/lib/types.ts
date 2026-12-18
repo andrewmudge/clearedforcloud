@@ -95,12 +95,28 @@ export interface Screenshot {
   height: number;
 }
 
-export interface Video {
+interface VideoBase {
   title: string;
-  /** YouTube video id (embedded via youtube-nocookie) */
-  youtubeId: string;
+  /** Shown under the player. */
+  caption?: string;
   durationLabel?: string;
 }
+
+/** Embedded from YouTube (youtube-nocookie), loaded only on click. */
+export interface YouTubeVideo extends VideoBase {
+  youtubeId: string;
+}
+
+/** A recording served from /public. Nothing downloads until it plays. */
+export interface HostedVideo extends VideoBase {
+  src: string;
+  /** First frame, shown before playback. */
+  poster: string;
+  width: number;
+  height: number;
+}
+
+export type Video = YouTubeVideo | HostedVideo;
 
 export interface ProjectLink {
   label: string;

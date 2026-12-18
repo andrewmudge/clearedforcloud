@@ -413,6 +413,18 @@ export const palafoxCleaning = {
         height: 800,
       },
     ],
+    videos: [
+      {
+        title: "Instant price quote on a phone",
+        caption:
+          "Recorded on the live site: a visitor enters home details and cleaning options and gets a price in under a minute (steps 1–3 of the 7-step booking flow). No sound.",
+        src: "/projects/palafox-cleaning/booking-demo.mp4",
+        poster: "/projects/palafox-cleaning/booking-demo-poster.webp",
+        width: 588,
+        height: 1192,
+        durationLabel: "0:42",
+      },
+    ],
   },
 
   competencies: [

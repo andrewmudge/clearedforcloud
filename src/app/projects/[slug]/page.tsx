@@ -60,6 +60,17 @@ function buildSections(p: Project): SectionDef[] {
       title: "Screenshots",
       render: () => <MediaGallery screenshots={p.media!.screenshots!} />,
     },
+    !!p.media?.videos?.length && {
+      id: "demo",
+      title: "Demonstration",
+      render: () => (
+        <div className="grid gap-10">
+          {p.media!.videos!.map((v) => (
+            <VideoFacade key={v.title} video={v} />
+          ))}
+        </div>
+      ),
+    },
     {
       id: "problem",
       title: "The problem",
@@ -158,17 +169,6 @@ function buildSections(p: Project): SectionDef[] {
       id: "outcomes",
       title: "Business value",
       render: () => <Outcomes outcomes={p.outcomes!} />,
-    },
-    !!p.media?.videos?.length && {
-      id: "demo",
-      title: "Demonstration",
-      render: () => (
-        <div className="grid gap-6">
-          {p.media!.videos!.map((v) => (
-            <VideoFacade key={v.youtubeId} video={v} />
-          ))}
-        </div>
-      ),
     },
     !!p.lessons?.length && {
       id: "lessons",
