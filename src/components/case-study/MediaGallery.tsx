@@ -1,10 +1,22 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import type { Screenshot } from "@/lib/types";
 
 /** Screenshots in a neutral frame. Images are pre-optimized (WebP) at authoring time. */
 export function MediaGallery({ screenshots }: { screenshots: Screenshot[] }) {
+  // A pair shares one row: size the columns by aspect ratio so both frames
+  // come out the same height, whatever each image's shape.
+  const pair =
+    screenshots.length === 2
+      ? ({
+          "--cols": screenshots.map((s) => `${s.width / s.height}fr`).join(" "),
+        } as CSSProperties)
+      : undefined;
   return (
-    <div className="grid gap-6 md:grid-cols-2">
+    <div
+      className={`grid gap-6 ${pair ? "md:grid-cols-(--cols)" : "md:grid-cols-2"}`}
+      style={pair}
+    >
       {screenshots.map((s, i) => (
         <figure
           key={s.src}

@@ -241,12 +241,20 @@ export const fitreppro = {
   media: {
     screenshots: [
       {
-        src: "/projects/fitreppro/cui-notice.webp",
-        alt: "FitRepPro Controlled Unclassified Information notice stating that all data is stored locally in the browser and none is sent to servers.",
+        src: "/projects/fitreppro/dashboard.webp",
+        alt: "FitRepPro user dashboard with tools to import RS and RO profiles, a Marine search, and a Reporting Senior performance matrix ranking five sergeants by fitness report score, relative value, and cumulative relative value.",
         caption:
-          "The CUI notice users must acknowledge before using the dashboard, captured from a local build with a fresh browser and no data.",
-        width: 1280,
-        height: 800,
+          "The dashboard: a Reporting Senior's Marines ranked by fitness report score and relative value. Sample data.",
+        width: 1281,
+        height: 863,
+      },
+      {
+        src: "/projects/fitreppro/report.webp",
+        alt: "FitRepPro fitness report view for a sample sergeant, showing a 3.71 fitness report score, 95.01% relative value, a rank of 8 of 32 sergeants, and a billet description with a Copy Text button.",
+        caption:
+          "A report view: score, relative value, and rank among peers, with the billet description ready to copy. Sample data.",
+        width: 752,
+        height: 847,
       },
     ],
   },
