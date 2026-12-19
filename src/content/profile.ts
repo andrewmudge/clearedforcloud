@@ -5,43 +5,15 @@
 
 export const hero = {
   eyebrow: "Cloud solutions · Security-minded architecture",
-  headline: "From flying in clouds to building in the cloud.",
+  headline: "From the sky to the cloud.",
   intro:
-    "I spent 12 years as a U.S. Marine Corps officer and F-35B pilot, and today I work as a senior analyst in the defense industry. I also design and ship serverless platforms on AWS — from a live booking and payments system for a small business to a privacy-first tool built to keep controlled Marine Corps personnel records off any server — and I write down why each design choice was made.",
+    "I spent 12 years as a U.S. Marine Corps officer and F-35B pilot, and today I work as a senior analyst in the defense industry. I also design and ship serverless platforms on AWS — from a live booking and payments system for a small business to a privacy-first tool built to keep controlled Marine Corps personnel records off any server.",
   credentials: [
     "Active security clearance",
     "1,000+ flight hours, including combat",
     "Every project designed and built solo",
   ],
 };
-
-export interface ProofPoint {
-  value: string;
-  label: string;
-  href: string;
-}
-
-/** Short, verifiable claims shown under the hero. Each links to its evidence. */
-export const proofPoints: ProofPoint[] = [
-  {
-    value: "Live on AWS",
-    label:
-      "Online booking, card-on-file payments, and three role-separated portals for a cleaning company, open to the public since November 2026.",
-    href: "/projects/palafox-cleaning",
-  },
-  {
-    value: "No stored cloud keys",
-    label:
-      "The web tier reaches AWS through OIDC federation and short-lived credentials — a pattern I moved to after using long-lived keys on an earlier build.",
-    href: "/projects/palafox-cleaning#security",
-  },
-  {
-    value: "18 findings, rated",
-    label:
-      "A self-run security review of a SaaS I ran in production: each finding severity-rated, with remediation, verification, or a recorded risk acceptance.",
-    href: "/projects/webpresa#security",
-  },
-];
 
 /** How I work — framed around the customer engagement, with evidence from the projects. */
 export const approach = [
@@ -76,10 +48,10 @@ export const approach = [
 ];
 
 export const story = [
-  "I flew the F-35B for the Marine Corps. A fifth-generation jet is a flying network of sensors and software, and flying it well means understanding the systems behind the display: what the jet is telling you, how sure it is, and what you do when the picture is incomplete. Combat flying added the rest — clear briefings, disciplined checklists, honest debriefs, and decisions made with incomplete information.",
+  "I flew the F-35B for the Marine Corps. A fifth-generation jet is a flying network of sensors and software, and flying it well means understanding the systems behind the display: what the jet is telling you, how sure it is, and what you do when the picture is incomplete.",
   "After the Marine Corps I moved into defense analysis, where my work runs on Linux virtual machines, Python and other scripting, and containers. Alongside that job I've built software for my family, for my own businesses, and for problems I knew from the military. I learned AWS by shipping real systems: a booking and payments platform for a cleaning company, a website-as-a-service pipeline for local businesses, a fighter aviation newsletter with an automated news desk, and a privacy-first tool for Marine Corps fitness reports.",
   "What carried over from aviation is less about technology and more about method. Brief the plan, know the failure modes, build in checks, and debrief honestly. In software that means reviewing security before launch, writing down each decision and the alternatives it beat, and keeping a list of what is still open instead of pretending it is finished.",
-  "My background spans both sides of the market: commercial systems built for small businesses that had to earn their keep, and a career in defense, where clearances, controlled data, and compliance shape how every job gets done. The part of this work I enjoy most is the conversation with the customer: understanding the problem in their terms, designing a credible solution, showing it working, and explaining the trade-offs to engineers and executives alike.",
+  "My background spans both sides of the market: commercial systems built for small businesses that had to earn their keep, and a career in defense, where clearances, controlled data, and compliance shape how every job gets done.",
 ];
 
 export interface ExperienceEntry {

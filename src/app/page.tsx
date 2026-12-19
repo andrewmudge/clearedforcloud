@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import profilePic from "../../public/profile.webp";
+import heroPic from "../../public/hero.webp";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
@@ -11,7 +11,7 @@ import {
   MailIcon,
 } from "@/components/ui/Icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { approach, experience, hero, proofPoints } from "@/content/profile";
+import { approach, experience, hero } from "@/content/profile";
 import { site } from "@/content/site";
 import {
   getFeaturedProjects,
@@ -22,7 +22,10 @@ import {
 export default function HomePage() {
   const spotlight = getSpotlightProject();
   const featured = getFeaturedProjects().filter((p) => !p.spotlight);
-  const total = getPublishedProjects().length;
+  const projects = getPublishedProjects();
+  const total = projects.length;
+  // Oldest first, so the timeline reads from the cockpit to today.
+  const timeline = [...experience].reverse();
 
   return (
     <>
@@ -53,8 +56,8 @@ export default function HomePage() {
           </div>
           <div className="hidden lg:block">
             <Image
-              src={profilePic}
-              alt="Portrait of Andrew Mudge"
+              src={heroPic}
+              alt="Andrew Mudge on the flight line in his flight gear, smiling"
               sizes="17rem"
               className="aspect-[4/5] w-full rounded-xl border border-line object-cover"
             />
@@ -72,34 +75,95 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
+        <ul className="mt-5 flex gap-3" aria-label="Profiles">
+          {[
+            { href: site.social.github, label: "GitHub", Icon: GitHubIcon },
+            {
+              href: site.social.linkedin,
+              label: "LinkedIn",
+              Icon: LinkedInIcon,
+            },
+          ].map(({ href, label, Icon }) => (
+            <li key={label}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={label}
+                className="flex size-10 items-center justify-center rounded-full border border-line bg-surface text-ink-muted transition-colors hover:border-line-strong hover:text-ink"
+              >
+                <Icon className="size-5" />
+                <span className="sr-only">{label} (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </Container>
 
-      {/* Proof points — each links to its evidence */}
+      {/* Project snapshot: every project at a glance */}
       <section
-        aria-labelledby="proof-heading"
+        aria-labelledby="snapshot-heading"
         className="border-y border-line bg-surface"
       >
         <Container className="py-14">
-          <h2 id="proof-heading" className="sr-only">
-            Highlights
+          <h2
+            id="snapshot-heading"
+            className="font-serif text-2xl font-medium text-ink"
+          >
+            Project snapshot
           </h2>
-          <ul className="grid gap-10 md:grid-cols-3">
-            {proofPoints.map((p) => (
-              <li key={p.value}>
-                <p className="font-serif text-2xl font-medium text-ink">
-                  {p.value}
-                </p>
-                <p className="mt-2 leading-relaxed text-ink-muted">{p.label}</p>
-                <Link
-                  href={p.href}
-                  className="link-underline mt-3 inline-block text-sm text-accent"
+          <table className="mt-6 w-full border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-line-strong">
+                <th scope="col" className="label-mono py-3 pr-4 font-normal">
+                  Project
+                </th>
+                <th
+                  scope="col"
+                  className="label-mono hidden py-3 pr-4 font-normal sm:table-cell"
                 >
-                  See the evidence
-                  <span className="sr-only">: {p.value}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+                  Description
+                </th>
+                <th
+                  scope="col"
+                  className="label-mono py-3 text-right font-normal"
+                >
+                  Link
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {projects.map((p) => (
+                <tr
+                  key={p.slug}
+                  className="border-b border-line align-top last:border-b-0"
+                >
+                  <th
+                    scope="row"
+                    className="py-4 pr-4 font-medium text-ink sm:w-1/4"
+                  >
+                    {p.title}
+                    <span className="mt-1 block font-normal text-ink-muted sm:hidden">
+                      {p.tagline}
+                    </span>
+                  </th>
+                  <td className="hidden py-4 pr-4 leading-relaxed text-ink-muted sm:table-cell">
+                    {p.tagline}
+                  </td>
+                  <td className="py-4 text-right whitespace-nowrap">
+                    <Link
+                      href={`/projects/${p.slug}`}
+                      className="link-underline inline-flex items-center gap-1 text-accent"
+                    >
+                      Case study
+                      <span className="sr-only">: {p.title}</span>
+                      <ArrowRight className="size-3.5" />
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </Container>
       </section>
 
@@ -151,26 +215,26 @@ export default function HomePage() {
 
       {/* Background snapshot */}
       <Container as="section" className="pt-24">
-        <SectionHeading
-          eyebrow="Background"
-          title="From the cockpit to the cloud"
-        />
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {experience.map((e) => (
-            <div
-              key={e.organization}
-              className="rounded-xl border border-line bg-surface p-6"
-            >
-              <p className="label-mono">{e.period}</p>
-              <h3 className="mt-2 font-serif text-xl font-medium text-ink">
-                {e.organization}
-              </h3>
-              <p className="text-sm text-ink-muted">{e.role}</p>
-              <p className="mt-4 text-sm leading-relaxed text-ink-muted">
-                {e.points[0]}
-              </p>
-            </div>
-          ))}
+        <SectionHeading eyebrow="Background" title="Career timeline" />
+        <div className="mt-10 rounded-xl border border-line bg-surface p-6 sm:p-8">
+          <ol className="relative space-y-10 border-l border-line pl-8">
+            {timeline.map((e) => (
+              <li key={e.organization} className="relative">
+                <span
+                  aria-hidden="true"
+                  className="absolute top-1.5 -left-[37px] size-2.5 rounded-full border-2 border-surface bg-accent"
+                />
+                <p className="label-mono">{e.period}</p>
+                <h3 className="mt-2 font-serif text-xl font-medium text-ink">
+                  {e.organization}
+                </h3>
+                <p className="text-sm text-ink-muted">{e.role}</p>
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-muted">
+                  {e.points[0]}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
         <Link
           href="/about"
