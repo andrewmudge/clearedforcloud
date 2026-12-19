@@ -31,7 +31,7 @@ export default function HomePage() {
     <>
       {/* Hero: who, what, why — the 30-second read */}
       <Container as="section" className="pt-16 pb-20 sm:pt-24">
-        <div className="grid items-start gap-12 lg:grid-cols-[1fr_17rem]">
+        <div className="grid items-start gap-8 lg:grid-cols-[1fr_17rem] lg:gap-12">
           <div>
             <p className="label-mono">{hero.eyebrow}</p>
             <h1 className="mt-5 max-w-4xl font-serif text-4xl leading-[1.1] font-medium tracking-tight text-ink sm:text-5xl lg:text-[3.6rem]">
@@ -54,12 +54,13 @@ export default function HomePage() {
               ) : null}
             </div>
           </div>
-          <div className="hidden lg:block">
+          {/* Above the headline on small screens, beside it on desktop. */}
+          <div className="order-first lg:order-none">
             <Image
               src={heroPic}
               alt="Andrew Mudge on the flight line in his flight gear, smiling"
-              sizes="17rem"
-              className="aspect-[4/5] w-full rounded-xl border border-line object-cover"
+              sizes="(min-width: 1024px) 17rem, (min-width: 640px) 14rem, 12rem"
+              className="aspect-[4/5] w-48 rounded-xl border border-line object-cover sm:w-56 lg:w-full"
             />
           </div>
         </div>
